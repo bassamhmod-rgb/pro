@@ -2,14 +2,17 @@ from django.shortcuts import render
 from . models import Category, Product ,Brand,Laptop , Accessoryl ,Accessorym , Category_accessorym ,Category_accessoryl
 from .filters import AccessorymFilter,AccessorylFilter,LaptopFilter,AccessorymFilter2,AccessorylFilter2
 # Create your views here.
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def product(request):
     product = Product.objects.all()
     brand = Brand.objects.all()
     return render(request , 'laptop/index.html', {'product' : product , 'brand':brand }) 
-
-
+#b
+def profile_view(request):
+    return render(request, 'accounts/profile.html')
+#
 def service_dark(request):
     product = Product.objects.all()
     brand = Brand.objects.all()
@@ -88,24 +91,21 @@ def products_by_category(request, category_name):
     try:
         accessorym_category = Category_accessorym.objects.get(name=category_name)
         accessorym_products = Accessorym.objects.filter(category=accessorym_category)
-        myfilter = AccessorymFilter2(request.GET,queryset=accessorym_products)
+        myfilter = AccessorymFilter2(request.GET, queryset=accessorym_products)
         accessorym_products = myfilter.qs 
         products.extend(accessorym_products)
 
-        
-
     except Category_accessorym.DoesNotExist:
-        pass  # لا تفعل شيئًا إذا لم توجد الفئة
+        pass
 
     # تحقق من الفئة في نموذج Accessoryl
     try:
         accessoryl_category = Category_accessoryl.objects.get(name=category_name)
         accessoryl_products = Accessoryl.objects.filter(category=accessoryl_category)
-        myfilter = AccessorylFilter2(request.GET,queryset=accessoryl_products)
+        myfilter = AccessorylFilter2(request.GET, queryset=accessoryl_products)
         accessoryl_products = myfilter.qs   
         products.extend(accessoryl_products)
- 
-     
+
     except Category_accessoryl.DoesNotExist:
         pass
 
@@ -113,21 +113,25 @@ def products_by_category(request, category_name):
     try:
         category = Category.objects.get(name=category_name)
         product_items = Product.objects.filter(category=category)
-        myfilter = AccessorylFilter2(request.GET,queryset=product_items)
+        myfilter = AccessorylFilter2(request.GET, queryset=product_items)
         product_items = myfilter.qs 
         products.extend(product_items)
 
     except Category.DoesNotExist:
         pass
 
-    # تحقق من اللابتوبات التي تحمل نفس الاسم (مقارنة مع أسماء المنتجات)
-    try:
-        laptops = Laptop.objects.filter(name__in=[p.name for p in products])  # قارن الأسماء
-        products.extend(laptops)
-    except Laptop.DoesNotExist:
-        pass
+    # تحقق من الفئة في نموذج Laptop فقط إذا كانت الفئة لابتوبات
+    if category_name == 'لابتوبات':  # أو الاسم المناسب لفئة اللابتوبات
+        try:
+            laptop = Laptop.objects.all()
+            myfilter = LaptopFilter(request.GET, queryset=laptop)
+            laptop = myfilter.qs   
+            products.extend(laptop)
 
-    return render(request, 'laptop/products_by_category.html', {'products': products, 'category_name': category_name ,'myfilter':myfilter})
+        except Laptop.DoesNotExist:
+            pass
+
+    return render(request, 'laptop/products_by_category.html', {'products': products, 'category_name': category_name, 'myfilter': myfilter})
 
 
 def service_det_all(request, id):
@@ -140,19 +144,19 @@ def service_det_all(request, id):
     try:
         service_accessoryl = Accessoryl.objects.get(id=id)
     except Accessoryl.DoesNotExist:
-        pass  # إذا لم يتم العثور على الإكسسوار في Accessoryl
+        pass
 
     # محاولة جلب الإكسسوار من جدول Accessorym
     try:
         service_accessorym = Accessorym.objects.get(id=id)
     except Accessorym.DoesNotExist:
-        pass  # إذا لم يتم العثور على الإكسسوار في Accessorym
+        pass
 
     # محاولة جلب اللابتوب من جدول Laptop
     try:
         service_laptop = Laptop.objects.get(id=id)
     except Laptop.DoesNotExist:
-        pass  # إذا لم يتم العثور على اللابتوب في Laptop
+        pass
 
     # جلب المنتجات بناءً على الفئة
     items = []
@@ -169,12 +173,13 @@ def service_det_all(request, id):
         image_url = request.build_absolute_uri(service_accessorym.image.url)
     elif service_laptop:
         service = service_laptop
-        items = Laptop.objects.filter(brand=service_laptop.brand)  # الفلترة بناءً على العلامة التجارية
-        image_url = request.build_absolute_uri(service_laptop.image.url)  # assuming Laptop has an image field
-
-    # عرض صفحة العناصر
+        items = Laptop.objects.filter(brand=service_laptop.brand)  # عرض لابتوبات من نفس العلامة التجارية
+        image_url = request.build_absolute_uri(service_laptop.image.url)
+    
+    # عرض صفحة التفاصيل
     return render(request, 'laptop/service_det_all.html', {
-        'items': items,  # تمرير المنتجات تحت اسم 'items'
-        'service': service,  # تمرير الخدمة المحددة
-        'image_url': image_url,  # تمرير رابط الصورة الكامل
+        'items': items,
+        'service': service,
+        'image_url': image_url,
     })
+

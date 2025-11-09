@@ -16,7 +16,8 @@ urlpatterns = [
     path('service_det_all/<int:id>/', views.service_det_all, name='service_det_all'),
     path('laptops/<str:brand_name>/', views.laptop_by_brand, name='laptop_by_brand'),
     path('products/<str:category_name>/', views.products_by_category, name='products_by_category'),
-
+   
+   
 
 
 ]

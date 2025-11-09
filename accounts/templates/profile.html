@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>صفحتي الشخصية</title>
+    <style>
+        body {
+            font-family: "Cairo", sans-serif;
+            background: linear-gradient(to bottom, #0a0f3c, #001f4d);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 100px auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        h2 {
+            color: #00aaff;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #fff;
+            background-color: #00aaff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+        a:hover {
+            background-color: #0077cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>مرحباً {{ user.username }} 👋</h2>
+        <p>رصيد النقاط الحالي: <strong>{{ points_balance }}</strong></p>
+
+        <h3>المشتريات السابقة:</h3>
+        <ul>
+            {% for item in purchases %}
+                <li>{{ item.product.name }} — {{ item.product.price }}$</li>
+            {% empty %}
+                <li>لا توجد مشتريات بعد.</li>
+            {% endfor %}
+        </ul>
+
+        <a href="/laptop/">🔙 العودة إلى المتجر</a>
+        <a href="{% url 'logout' %}">تسجيل الخروج</a>
+    </div>
+</body>
+</html>
+
+
+
+

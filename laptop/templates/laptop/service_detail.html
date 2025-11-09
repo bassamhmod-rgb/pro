@@ -36,7 +36,7 @@
       <div class="col-md-12">
         <div class="row d-flex justify-content-between">
           <!-- العمود الخاص بالصورة -->
-          <div class="col-md-6 order-md-2 product_detail_feature_img">
+          <div class="col-md-6 order-md-2 ">
             <div class="image-zoom-container hizoomi2">
               <div class="hizoom hi2">
                 <div id="carouselExample" class="carousel slide" data-ride="carousel">
@@ -86,10 +86,16 @@
                 <div class="quantity">
                   <input step="1" min="1" max="5" name="quantity" value="1" title="Qty" class="input-text qty text" size="4" type="number">
                 </div>
-                <a href="https://wa.me/qr/KLROJSI2MUTOL1?text={{ laptop_detail }}%0Aالسعر: {{ laptop_detail.price2 }}%0Aالوصف: {{ laptop_detail.description1 }}%0Aرابط الصورة: {{ image_url }}" target="_blank">
+                <a href="https://wa.me/qr/KLROJSI2MUTOL1?text=%D8%A7%D9%84%D8%A7%D8%B3%D9%85:%20{{ laptop_detail|urlencode }}%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1:%20{{ laptop_detail.price2|urlencode }}%20S.P%0A%D8%A7%D9%84%D9%88%D8%B5%D9%81:%20{{ laptop_detail.description1|urlencode }}" target="_blank">
                   <span class="fa fa-whatsapp" style="padding-left: 10px; font-size: 40px;"></span>
-                  <span style=" font-size: 30px;margin-left: 5px;">whatsapp</span>
+                  <span style="font-size: 30px;margin-left: 5px;">whatsapp</span>
                 </a>
+
+
+
+
+
+
               </form>
             </div>
             <!-- <div class="share-post">

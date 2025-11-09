@@ -57,7 +57,7 @@
               </div>
           
               <!-- LAYER NR. 3 -->
-              <div class="tp-caption NotGeneric-SubTitle tp-resizeme" data-x="center" data-y="middle" data-voffset="52" data-transform_idle="o:1;" data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;" data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;" data-start="1500" style="z-index: 7;">
+              <div class="tp-caption NotGeneric-SubTitle tp-resizeme" data-x="center" data-y="middle" data-voffset="52" data-transform_idle="o:1;" data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;" data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;" data-start="1500" style="z-index: 7;font-size: 30px;">
                   متوفر عند لابتوب لاند
               </div>
           </li>
@@ -76,7 +76,7 @@
               </div>
           
               <!-- LAYER NR. 3 -->
-              <div class="tp-caption NotGeneric-SubTitle tp-resizeme" data-x="center" data-y="middle" data-voffset="220" data-transform_idle="o:1;" data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;" data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;" data-start="1500" style="z-index: 7;">
+              <div class="tp-caption NotGeneric-SubTitle tp-resizeme" data-x="center" data-y="middle" data-voffset="240" data-transform_idle="o:1;" data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;" data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;" data-start="1500" style="z-index: 7;font-size: 30px;">
                   بأسعار معقولة
               </div>
           </li>
@@ -110,7 +110,7 @@
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
         <div class="full text_align_center margin_bottom_30">
           <div class="center">
-            <div class="icon"> <img style="width: 250px;" src="{% static 'images/goods.png' %}" alt="#" /> </div>
+            <div class="icon"> <img  src="{% static 'images/goods.png' %}" alt="#" /> </div>
           </div>
           <h4 class="theme_color">جودة البضائع</h4>
           <p>نحرص في متجرنا على تقديم أعلى مستويات الجودة في جميع اللابتوبات التي نقدمها. جميع الأجهزة المتوفرة لدينا من علامات تجارية موثوقة ومعروفة بجودتها العالية وأدائها المتفوق. نضمن أن يحصل عملاؤنا على أجهزة متينة تدوم طويلاً وتوفر لهم أفضل تجربة استخدام ممكنة.</p>
@@ -119,16 +119,16 @@
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
         <div class="full text_align_center margin_bottom_30">
           <div class="center">
-            <div class="icon"> <img style="width: 250px;" src="{% static 'images/price.png' %}" alt="#" /> </div>
+            <div class="icon"> <img  src="{% static 'images/price.png' %}" alt="#" /> </div>
           </div>
-          <h4 class="theme_color">أسعار تنافسية</h4>
+          <h4 class="theme_color">أسعار منافسة</h4>
           <p>في متجرنا، نفهم أهمية السعر المناسب لعملائنا. لذلك، نعمل على تقديم أسعار تنافسية تتماشى مع ميزانيات الجميع دون المساس بجودة المنتجات. نقدم عروضًا خاصة وتخفيضات دورية لتجعل تجربة التسوق لدينا أكثر قيمة وفعالية.</p>
         </div>
       </div>
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
         <div class="full text_align_center margin_bottom_30">
           <div class="center">
-            <div class="icon"> <img  style="width: 250px;" src="{% static 'images/client.svg' %}" alt="#" /> </div>
+            <div class="icon"> <img   src="{% static 'images/client.svg' %}" alt="#" /> </div>
           </div>
           <h4 class="theme_color">خدمة العملاء</h4>
           <p>نلتزم بتقديم أفضل خدمة عملاء ممكنة، من اللحظة التي تدخل فيها إلى متجرنا وحتى ما بعد عملية الشراء. فريقنا مستعد للإجابة عن جميع استفساراتك ومساعدتك في اختيار الجهاز الأنسب لاحتياجاتك. رضاك هو هدفنا الأساسي، ولذلك نحرص على توفير دعم مستمر لضمان تجربة تسوق مرضية وسلسة.</p>
@@ -142,7 +142,7 @@
         <div class="full" style="margin-top: 35px;text-align: center;">
             <h3>على ماذا يحتوي متجرنا ؟</h3>
             <p>نحن ملتزمون بتقديم تجربة تسوق شاملة، حيث يمكنك الاستفادة من خبرتنا واختيار الجهاز المثالي الذي يلبي متطلباتك. يمكنك الضغط على أزرار القوائم التالية لمعرفة لمحة عن التفاصيل.</p>
-            <p><a class="btn main_bt" href="#">اعرف المزيد</a></p>
+            <p><a class="btn main_bt" href="{% url 'laptop:about' %}">اعرف المزيد</a></p>
         </div>
     </div>
       <div class="col-md-8">
@@ -156,7 +156,7 @@
                                       
                                       <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne" style="float: right;">
                                           <i class="fa fa-angle-down"></i>
-                                          <i class="fa fa-laptop" aria-hidden="true"></i> <span style="color: black;">لابتوبات</span>
+                                          <i class="fa fa-laptop" aria-hidden="true"></i> &nbsp;<span style="color: black;">لابتوبات</span>
                                       </a>
                                   </p>
                               </div>
@@ -173,7 +173,7 @@
                                       
                                       <a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" style="float: right;">
                                           <i class="fa fa-angle-down"></i>
-                                          <i class="fa fa-suitcase"></i><span style="color: black;">حقائب</span>
+                                          <i class="fa fa-suitcase"></i>&nbsp;<span style="color: black;">حقائب</span>
                                       </a>
                                   </p>
                               </div>
@@ -190,7 +190,7 @@
                                      
                                       <a data-toggle="collapse" data-parent="#accordion" href="#collapseThree" style="float: right;">
                                           <i class="fa fa-angle-down"></i>
-                                          <i class="fa fa-headphones"></i> <span style="color: black;">اكسسوار لابتوب</span>
+                                          <i class="fa fa-headphones"></i>&nbsp; <span style="color: black;">اكسسوار لابتوب</span>
                                       </a>
                                   </p>
                               </div>
@@ -208,7 +208,7 @@
                                      
                                       <a data-toggle="collapse" data-parent="#accordion" href="#collapseFour" style="float: right;">
                                           <i class="fa fa-angle-down"></i>
-                                          <i class="fa fa-mobile" aria-hidden="true"></i> <span style="color: black;">اكسسوار موبايل</span>
+                                          <i class="fa fa-mobile" aria-hidden="true"></i>&nbsp; <span style="color: black;">اكسسوار موبايل</span>
                                       </a>
                                   </p>
                               </div>

@@ -12,6 +12,7 @@
 <meta name="viewport" content="initial-scale=1, maximum-scale=1">
 <meta property="og:title" content="Laptop Land">
 <meta property="og:description" content="Welcome to Laptop Land Center, where we offer the best Laptop services!">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- <meta property="og:image" content="https://nouratato.pythonanywhere.com/static/images/noura_logo.png"> -->
 <!-- site metas -->
 <title>LAPTOP LAND</title>
@@ -40,6 +41,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'revolution/css/settings.css' %}" />
 <link rel="stylesheet" type="text/css" href="{% static 'revolution/css/layers.css' %}" />
 <link rel="stylesheet" type="text/css" href="{% static 'revolution/css/navigation.css' %}" />
+
 <link href="http://fonts.googleapis.com/earlyaccess/droidarabickufi.css" rel="stylesheet">
 <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
@@ -47,6 +49,7 @@
       <![endif]-->
 </head>
 <style>
+
   /* تأثير التكبير عند التمرير */
   .product_detail_feature_img img {
       transition: transform 0.5s ease;
@@ -60,7 +63,7 @@
   .product_detail_feature_img {
       overflow: hidden;
   }
-  
+
   /* تعديل العناوين والنصوص */
   .product-heading h2 {
       color: antiquewhite;
@@ -98,7 +101,7 @@
       color: white;
       font-size: 24px;
   }
-  
+
   .share-text {
       color: white;
       font-size: 20px;
@@ -106,7 +109,7 @@
   }
 /* تغيير لون الخلفية للنصوص */
 body {
-    font-family: 'Droid Arabic Kufi';
+    font-family: 'Droid Arabic Kufi', sans-serif;
     background-color: #000000; /* خلفية الصفحة باللون الأسود */
     color: white; /* النص باللون الأبيض */
 }
@@ -309,6 +312,12 @@ input[type="submit"]:hover {
 
 
 @media (max-width: 768px) {
+  body {
+    font-family: 'Droid Arabic Kufi';
+    background-color: #000000; /* خلفية الصفحة باللون الأسود */
+    color: white; /* النص باللون الأبيض */
+}
+
   .title-holder-cell {
     text-align: center !important;
     padding-left: 0 !important;
@@ -400,6 +409,24 @@ input[type="submit"]:hover {
 		border-bottom: 3px solid #ffffff;
 		content: '';
 	}
+
+  /* للحفاظ على ترتيب القائمة كما هو على الشاشات الكبيرة */
+  .custom-menu .first-ul {
+    display: flex;
+    flex-direction: row;
+  }
+
+  /* تعديل ترتيب القائمة على الموبايل */
+  @media (max-width: 768px) {
+    .custom-menu .first-ul {
+      flex-direction: column;
+    }
+
+    /* جعل الصفحة الرئيسية تظهر أولاً على الموبايل */
+    .menu-item-home {
+      order: -1;
+    }
+  }
 </style>
 <body id="default_theme" class="it_service">
 <!-- loader -->
@@ -415,10 +442,9 @@ input[type="submit"]:hover {
           <div class="full">
             <div class="topbar-left">
               <ul class="list-inline">
-                <li> <span class="topbar-label"><i class="fa  fa-home"></i></span> <span class="topbar-hightlight">حمص وادي الدهب </span> </li>
-                <li><a class="fa fa-facebook col-md-3 right_section_header_top float-left social_icon " href="https://www.facebook.com/" title="Facebook" target="_blank"></a></li>
-                <li><a class="fa fa-instagram col-md-3 right_section_header_top float-left social_icon " href="https://www.instagram.com" title="Instagram" target="_blank"></a></li>
-                 
+
+                <li> <span class="topbar-label"><i class="fa  fa-home"></i></span> <span class="topbar-hightlight">  حمص وادي الدهب مقابل مشفى الأهرام </span> </li>
+
                            </ul>
             </div>
           </div>
@@ -431,19 +457,19 @@ input[type="submit"]:hover {
 
 
           </div>
-    
+
         </div>
       </div>
     </div>
   </div>
   <!-- end header top -->
   <!-- header bottom -->
-  <div   style="background-color: #000000;" class="header_bottom">
+  <div   style="background-color: #000000;" class="header_bottom" >
     <div  style="background-color: #000000;"  class="container">
       <div class="row">
         <div class="col-lg-3 col-md-12 col-sm-12 col-xs-12" >
           <!-- logo start -->
-          <div class="logo"> <a href="it_home.html"><img style="width: 200px;height: 100px;" src="{% static 'images/logo.png' %}" alt="logo" /></a> 
+          <div class="logo"> <a href="it_home.html"><img style="width: 200px;height: 100px;" src="{% static 'images/logo2.png' %}" alt="logo" /></a>
           </div>
           <!-- logo end -->
 
@@ -451,37 +477,38 @@ input[type="submit"]:hover {
         <div class="col-lg-9 col-md-12 col-sm-12 col-xs-12">
           <!-- menu start -->
           <div style="text-align: center;" class="menu_side">
-            <div id="navbar_menu">
-              <ul  class="first-ul">
-
-                  <li> <a style="color: white;" href="{% url 'laptop:contact' %}">تواصل معنا</a>
-                    
-                </li>
-                </li>
-                <li><a style="color: white;" href="{% url 'laptop:about' %}">من نحن</a></li>
-              
-                <li> <a style="color: white;" >خدماتنا</a>
+            <div id="navbar_menu" class="custom-menu">
+              <ul class="first-ul">
+                <li class="menu-item-home"><a class="active" href="{% url 'laptop:home' %}">الصفحة الرئيسية</a></li>
+                <li class="menu-item-services"><a style="color: white;">خدماتنا</a>
                   <ul>
                     <li><a href="{% url 'laptop:laptop_shop' %}">لابتوبات</a></li>
                     <li><a href="{% url 'laptop:acessoryl' %}">اكسسوار لابتوب</a></li>
                     <li><a href="{% url 'laptop:acessorym' %}">اكسسوار موبايل</a></li>
                   </ul>
                 </li>
-             
-                <li> <a class="active" href="{% url 'laptop:home' %}">الصفحة الرئيسية</a>
 
+                <li class="menu-item-about"><a style="color: white;" href="{% url 'laptop:about' %}">من نحن</a></li>
+                <li class="menu-item-contact"><a style="color: white;" href="{% url 'laptop:contact' %}">تواصل معنا</a></li>
+<!-- b -->
+ <li class="" >
+                    {% if user.is_authenticated %}
+                        <a style="color: white;" href="{% url 'profile' %}">صفحتي الشخصية</a>
+                    {% else %}
+                        <a style="color: white;" href="{% url 'login' %}">تسجيل الدخول</a>
+                    {% endif %}
+<!--  --></li>
               </ul>
             </div>
             <div class="search_icon">
-              <ul>
+              <!-- <ul>
                 <li><a style="color: white;" href="#" data-toggle="modal" data-target="#search_bar"><i class="fa fa-search" aria-hidden="true"></i></a></li>
-                        
-              </ul>
+              </ul> -->
             </div>
-
           </div>
           <!-- menu end -->
         </div>
+
 
       </div>
 
@@ -498,95 +525,74 @@ input[type="submit"]:hover {
 
 
 
-<!-- section -->
-<div class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="full">
-          <div class="contact_us_section" style="direction: rtl;">
-            <div class="call_icon" style="float: left;"> 
-              <img style="width: 100px;" src="{% static 'images/contact.jpg' %}" alt="#" />
-            </div>
-            <div class="inner_cont" style="text-align: right;">
-              <h2>اطلب منتجك عن طريق الضغط على الزر</h2>
-              <p>احصل على الإجابات والنصائح الآن.</p>
-              <!-- زر تحت النص مباشرة -->
-              <div class="button_Section_cont" style="text-align: right; margin-top: 15px;"> 
-                <a class="btn dark_gray_bt" href="https://wa.me/0993178291">تواصل معنا</a> 
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- end section -->
+
 
 <!-- footer -->
 <footer class="footer_style_2" dir="rtl" style="background-color: #000000;">
-  <div class="container-fuild">
+  <div class="container-fluid">
     <div class="row">
       <div class="map_section">
-        <div id="map"></div>
+        <div id="map" style="width: 100%; height: 300px;"></div>
       </div>
       <div class="footer_blog">
         <div class="row">
-          <div class="col-md-6">
-            <div class="main-heading left_text">
-              <h2 style="text-align: right;">خدماتنا</h2>
+          <div class="col-md-6 col-sm-12">
+            <div class="main-heading text-center text-md-right">
+              <h2 style="border: none; position: relative;">
+                خدماتنا
+                <span style="display: block; width: 50%; height: 2px; background-color: #fff; margin: 10px auto;"></span> <!-- هذا السطر يضيف الخط في المنتصف -->
+              </h2>
             </div>
-            <ul class="footer-menu" style="text-align: right;">
+            <ul class="footer-menu text-center text-md-right">
               <li><a href="{% url 'laptop:laptop_shop' %}"><i class="fa fa-angle-left"></i> لابتوبات</a></li>
               <li><a href="{% url 'laptop:acessoryl' %}"><i class="fa fa-angle-left"></i> اكسسوار لابتوب</a></li>
               <li><a href="{% url 'laptop:acessorym' %}"><i class="fa fa-angle-left"></i> اكسسوار موبايل</a></li>
             </ul>
           </div>
-          <div class="col-md-6">
-            <div class="main-heading left_text">
-                <h2 style="text-align: right;">تواصل معنا</h2>
+          <div class="col-md-6 col-sm-12">
+            <div class="main-heading text-center text-md-right">
+              <h2 style="border: none; position: relative;">
+                تواصل معنا
+                <span style="display: block; width: 50%; height: 2px; background-color: #fff; margin: 10px auto;"></span> <!-- هذا السطر يضيف الخط في المنتصف -->
+              </h2>
             </div>
-            <p style="text-align: right;">حمص وادي الدهب, مقابل مشفى الأهرام<br><br>
-                <span style="font-size:18px;text-align: right;"><a href="tel:+9876543210">0993178291</a></span>
+            <p class="text-center text-md-right">حمص وادي الدهب, مقابل مشفى الأهرام<br><br>
+              <span style="font-size:18px;"><a href="tel:+9876543210">0993178291</a></span>
             </p>
-        
+
             <div class="footer_social">
-                <ul class="list-inline" style="text-align: right;">
-                    <!-- واتساب -->
-                    <li class="list-inline-item">
-                        <a href="https://wa.me/0993178291" target="_blank">
-                            <i class="fa fa-whatsapp" style="font-size:30px;color:#25D366;"></i>
-                        </a>
-                    </li>
-                    <!-- فيسبوك -->
-                    <li style="padding-right: 10px;padding-left: 10px;" class="list-inline-item">
-                        <a href="https://www.facebook.com/yourpage" target="_blank">
-                            <i  class="fa fa-facebook" style="font-size:30px;color:#3b5998;"></i>
-                        </a>
-                    </li>
-                    <!-- قناة تيليغرام -->
-
-
-                    <!-- إنستغرام -->
-                    <li class="list-inline-item">
-                        <a href="https://www.instagram.com/yourprofile" target="_blank">
-                            <i class="fa fa-instagram" style="font-size:30px;color:#C13584;"></i>
-                        </a>
-                    </li>
-                </ul>
+              <ul class="list-inline text-center text-md-right">
+                <!-- واتساب -->
+                <li class="list-inline-item">
+                  <a href="https://wa.me/0993178291" target="_blank">
+                    <i class="fa fa-whatsapp" style="font-size:30px;color:#25D366;"></i>
+                  </a>
+                </li>
+                <!-- فيسبوك -->
+                <li class="list-inline-item" style="padding-right: 10px;padding-left: 10px;">
+                  <a href="https://www.facebook.com/yourpage" target="_blank">
+                    <i class="fa fa-facebook" style="font-size:30px;color:#3b5998;"></i>
+                  </a>
+                </li>
+                <!-- إنستغرام -->
+                <li class="list-inline-item">
+                  <a href="https://www.instagram.com/yourprofile" target="_blank">
+                    <i class="fa fa-instagram" style="font-size:30px;color:#C13584;"></i>
+                  </a>
+                </li>
+              </ul>
             </div>
-        </div>
-        
-   
+          </div>
         </div>
       </div>
-      <div class="cprt">
+      <div class="cprt text-center">
         <p style="text-align: left;">2024 © حقوق النشر محفوظة لصالح فريق لوجيتكس</p>
       </div>
     </div>
   </div>
 </footer>
+
+
 <!-- end footer -->
 <!-- js section -->
 <script src="{% static 'js/jquery.min.js' %}"></script>
@@ -611,110 +617,38 @@ input[type="submit"]:hover {
 <script src="{% static 'revolution/js/extensions/revolution.extension.video.min.js' %}"></script>
 <!-- map js -->
 <script>
-         // This example adds a marker to indicate the position of Bondi Beach in Sydney,
-         // Australia.
-         function initMap() {
-           var map = new google.maps.Map(document.getElementById('map'), {
-             zoom: 11,
-             center: {lat: 40.645037, lng: -73.880224},
-         styles: [
-                  {
-                    elementType: 'geometry',
-                    stylers: [{color: '#fefefe'}]
-                  },
-                  {
-                    elementType: 'labels.icon',
-                    stylers: [{visibility: 'off'}]
-                  },
-                  {
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#616161'}]
-                  },
-                  {
-                    elementType: 'labels.text.stroke',
-                    stylers: [{color: '#f5f5f5'}]
-                  },
-                  {
-                    featureType: 'administrative.land_parcel',
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#bdbdbd'}]
-                  },
-                  {
-                    featureType: 'poi',
-                    elementType: 'geometry',
-                    stylers: [{color: '#eeeeee'}]
-                  },
-                  {
-                    featureType: 'poi',
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#757575'}]
-                  },
-                  {
-                    featureType: 'poi.park',
-                    elementType: 'geometry',
-                    stylers: [{color: '#e5e5e5'}]
-                  },
-                  {
-                    featureType: 'poi.park',
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#9e9e9e'}]
-                  },
-                  {
-                    featureType: 'road',
-                    elementType: 'geometry',
-                    stylers: [{color: '#eee'}]
-                  },
-                  {
-                    featureType: 'road.arterial',
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#3d3523'}]
-                  },
-                  {
-                    featureType: 'road.highway',
-                    elementType: 'geometry',
-                    stylers: [{color: '#eee'}]
-                  },
-                  {
-                    featureType: 'road.highway',
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#616161'}]
-                  },
-                  {
-                    featureType: 'road.local',
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#9e9e9e'}]
-                  },
-                  {
-                    featureType: 'transit.line',
-                    elementType: 'geometry',
-                    stylers: [{color: '#e5e5e5'}]
-                  },
-                  {
-                    featureType: 'transit.station',
-                    elementType: 'geometry',
-                    stylers: [{color: '#000'}]
-                  },
-                  {
-                    featureType: 'water',
-                    elementType: 'geometry',
-                    stylers: [{color: '#c8d7d4'}]
-                  },
-                  {
-                    featureType: 'water',
-                    elementType: 'labels.text.fill',
-                    stylers: [{color: '#b1a481'}]
-                  }
-                ]
-         });
-         
-           var image = 'images/it_service/location_icon_map_cont.png';
-           var beachMarker = new google.maps.Marker({
-             position: {lat: 40.645037, lng: -73.880224},
-             map: map,
-             icon: image
-           });
-         }
-      </script>
+  function initMap() {
+      // تحديد الخريطة بناءً على الإحداثيات المحددة
+      var map = new google.maps.Map(document.getElementById('map'), {
+          zoom: 18, // تكبير كبير لعرض المكان بوضوح
+          center: {lat: 34.703694, lng: 36.725118}, // الإحداثيات من الرابط
+          styles: [
+              {
+                  elementType: 'geometry',
+                  stylers: [{color: '#fefefe'}]
+              },
+              {
+                  elementType: 'labels.icon',
+                  stylers: [{visibility: 'off'}]
+              },
+              {
+                  elementType: 'labels.text.fill',
+                  stylers: [{color: '#616161'}]
+              },
+              // المزيد من الأنماط...
+          ]
+      });
+
+      // إضافة الدبوس على الخريطة
+      var marker = new google.maps.Marker({
+          position: {lat: 34.703694, lng: 36.725118}, // الإحداثيات من الرابط
+          map: map,
+          title: 'الموقع المطلوب' // النص الذي يظهر عند الوقوف على الدبوس
+      });
+  }
+</script>
+
+
 <!-- google map js -->
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA8eaHt9Dh5H57Zh0xVTqxVdBFCvFMqFjQ&callback=initMap"></script>
 <!-- end google map js -->
@@ -745,35 +679,19 @@ $('#rev_slider_4_1').revolution({
 
 
 </script>
+
 <!-- تحميل jQuery (يجب أن يتم تحميل jQuery أولاً) -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script src="path_to_revolution_slider/revolution.tools.min.js"></script>
-<script src="path_to_revolution_slider/revslider.min.js"></script>
+<script src="{% static 'path_to_revolution_slider/revolution.tools.min.js' %}"></script>
+<script src="{% static 'path_to_revolution_slider/revslider.min.js' %}"></script>
 <!-- تحميل مكتبة hizoom -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hizoom/1.0.0/hizoom.min.js"></script>
 
 <!-- كود جافا سكريبت الخاص بك -->
-<script>
-let imageZooms = document.querySelectorAll('.product_detail_feature_img img');
-let zoomContainer = document.querySelector('.product_detail_feature_img');
 
-imageZooms.forEach((imageZoom) => {
-    zoomContainer.addEventListener('mousemove', (event) => {
-        imageZoom.style.setProperty('transform', 'scale(1.5)');
-        let x = (event.offsetX / zoomContainer.offsetWidth) * 100;
-        let y = (event.offsetY / zoomContainer.offsetHeight) * 100;
-        imageZoom.style.setProperty('transform-origin', `${x}% ${y}%`);
-    });
-
-    zoomContainer.addEventListener('mouseout', () => {
-        imageZoom.style.setProperty('transform', 'scale(1)');
-        imageZoom.style.setProperty('transform-origin', 'center center');
-    });
-});
-</script>
 <script>
 jQuery(document).ready(function() {
   jQuery("#rev_slider_4_1").show().revolution({
@@ -794,6 +712,8 @@ jQuery(document).ready(function() {
   });
 });
 </script>
+
+
 </body>
 </html>
 

@@ -57,12 +57,21 @@
         <div class="row">
 
           {% for item in products%}
+          {% if item.price %}
           <div class="col-md-4 col-sm-6 col-xs-12 margin_bottom_30_all" >
             <div class="product_list" >
               <div class="product_img"> <img class="img-responsive" src="{{item.image.url}}" alt=""> </div>
               <div class="product_detail_btm">
                 <div class="center">
+                 
+                 {% if item.brand %}
+                  <h4><a href="{% url 'laptop:laptop_details' item.id %}">{{item}}</a></h4>
+               
+                  
+              
+                   {% else %}
                   <h4><a href="{% url 'laptop:laptop_accessory_details' item.id %}">{{item}}</a></h4>
+                  {% endif %}
                 </div>
                 <div style="text-align: center;"><span >{{item.description1}}</span></div>
                 <div class="starratin">
@@ -74,6 +83,7 @@
               </div>
             </div>
           </div>
+          {% endif %}
     {% endfor %}
      
         </div>

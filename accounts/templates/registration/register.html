@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+  <div class="register-container">
+    <h2>إنشاء حساب جديد</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+       <button type="submit" class="btn main_bt">تسجيل</button>
+  </form>
+
+  <p>هل لديك حساب؟ <a href="{% url 'login' %}" style="color: aliceblue;">تسجيل الدخول</a></p>
+</div>
+
+{% endblock %}

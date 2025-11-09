@@ -60,6 +60,8 @@
                 </div>
                 <div class="product_price">
                   <p><span class="old_price">{{item.price}}</span> – <span style="color: aliceblue;" class="new_price">{{item.price2}}</span></p>
+                <p style="color: {% if item.available %}#0f0{% else %}#f33{% endif %}; font-weight: bold; text-align:center;">
+                         {% if item.available %}متوفر{% else %}غير متوفر{% endif %}</p>
                 </div>
               </div>
             </div>
